@@ -25,7 +25,6 @@ namespace local_login\local\hooks;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class after_config {
-
     /**
      * Hook to be run after initial site config.
      *
@@ -45,12 +44,12 @@ class after_config {
         try {
             $noredirect  = optional_param('noredirect', 0, PARAM_BOOL); // Don't redirect.
             $forceloginredirect = get_config('local_login', 'forceloginredirect');
-            if (!empty($FULLME) && stripos($FULLME, $CFG->wwwroot.'/login/index.php') === 0 && !isloggedin()) {
+            if (!empty($FULLME) && stripos($FULLME, $CFG->wwwroot . '/login/index.php') === 0 && !isloggedin()) {
                 $noredirect = $noredirect || data_submitted() || !empty($SESSION->loginerrormsg);
                 if (!empty($noredirect) && !empty($CFG->alternateloginurl)) {
                      unset($CFG->alternateloginurl);
                 } else if (empty($noredirect) && $forceloginredirect) {
-                    redirect($CFG->wwwroot.'/local/login/index.php');
+                    redirect($CFG->wwwroot . '/local/login/index.php');
                 }
             }
             // If forcelogin is enabled then only logged in users can access site homepage.
@@ -61,14 +60,14 @@ class after_config {
             if (!empty($wwwrootpath)) {
                 $path = str_replace($wwwrootpath, "", $fullmepath);
             }
-            if ((empty($noredirect) && empty($path) || $path == '/' || $path == '/index.php') && !isloggedin()
-                && $forcelogin == 1 && stripos($FULLME, '/login/') === false) {
-                redirect($CFG->wwwroot.'/login/index.php');
+            if (
+                (empty($noredirect) && empty($path) || $path == '/' || $path == '/index.php') && !isloggedin()
+                && $forcelogin == 1 && stripos($FULLME, '/login/') === false
+            ) {
+                redirect($CFG->wwwroot . '/login/index.php');
             }
-
         } catch (\Exception $exception) {
             debugging('local_login_after_config error', DEBUG_DEVELOPER, $exception->getTrace());
         }
     }
 }
-
