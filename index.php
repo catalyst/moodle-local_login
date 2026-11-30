@@ -26,8 +26,8 @@
 
 // phpcs:ignore moodle.Files.RequireLogin.Missing
 require_once('../../config.php');
-require_once($CFG->dirroot.'/login/lib.php');
-require_once($CFG->libdir.'/authlib.php');
+require_once($CFG->dirroot . '/login/lib.php');
+require_once($CFG->libdir . '/authlib.php');
 
 if (isloggedin() && !isguestuser()) {
     // User already logged in.

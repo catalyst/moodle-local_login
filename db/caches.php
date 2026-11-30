@@ -26,6 +26,5 @@ defined('MOODLE_INTERNAL') || die;
 $definitions = [
     'renderedlogin' => [
         'mode' => cache_store::MODE_APPLICATION,
-    ]
+    ],
 ];
-
