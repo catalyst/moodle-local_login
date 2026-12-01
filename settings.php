@@ -25,7 +25,8 @@
 defined('MOODLE_INTERNAL') || die;
 require_once(__DIR__ . '/lib.php');
 
-if ($hassiteconfig) { // Needs this condition or there is error on login page.
+// Needs this condition or there is error on login page.
+if ($hassiteconfig) {
     $settings = new admin_settingpage(
         'local_login_settings',
         get_string('settings', 'local_login')
